@@ -1,5 +1,18 @@
 # Makyp Creations
 
+Aplicación full-stack desarrollada por **Brayan Murcia**. [Visitar tienda](https://makyp-6ed4d.web.app/).
+
+## Tecnología
+
+| Componente | Tecnología y versión declarada |
+|---|---|
+| Frontend | React 18.3, TypeScript 5.6, Vite 5.4 |
+| Backend | Django 5.1.4, Django REST Framework 3.15.2, Simple JWT 5.3.1 |
+| Datos | PostgreSQL (Neon) |
+| Publicación | Firebase Hosting, Render (Docker), Cloudflare R2 |
+
+Las versiones exactas se fijan en `frontend/package-lock.json` y `backend/requirements.txt`.
+
 Landing y tienda de **Makyp Creations**, un emprendimiento colombiano de detalles
 artesanales hechos con limpiapipas: flores, ramos, macetas, muñequitos y llaveros.
 
@@ -187,7 +200,7 @@ importa:
 - `index.html` — `no-cache`, porque es el que reparte las rutas nuevas de los
   bundles.
 
-El backend necesita un servidor aparte (Firebase Hosting solo sirve archivos).
+El backend se publica en Render con Docker, PostgreSQL en Neon y almacenamiento de imágenes en Cloudflare R2. Consulta [DESPLIEGUE.md](DESPLIEGUE.md) para la configuración completa.
 Antes de publicarlo hay que poner `DJANGO_DEBUG=False`, una `DJANGO_SECRET_KEY`
 nueva, los dominios reales en `DJANGO_ALLOWED_HOSTS` y `DJANGO_CORS_ALLOWED_ORIGINS`,
 y servir `media/` desde el servidor web o un bucket, no desde Django.
@@ -207,3 +220,7 @@ y servir `media/` desde el servidor web o un bucket, no desde Django.
 - **Medición.** `frontend/src/lib/analytics.ts` entrega los eventos a
   `window.dataLayer` si existe. Para activarla basta pegar el snippet de Google
   Tag Manager en `index.html`; no hay que tocar ninguna llamada a `track()`.
+
+## Autor
+
+**Brayan Murcia** · [GitHub](https://github.com/murciabrayan) · [Portafolio](https://portafolio-brayan.web.app/)
